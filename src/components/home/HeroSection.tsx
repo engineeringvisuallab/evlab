@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
             {/* Horizontal Stats Ticker Pill */}
             <div className="pt-2">
-              <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xl flex items-center justify-between gap-3 overflow-x-auto scrollbar-none text-slate-300">
+              <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xl flex flex-wrap items-center justify-start gap-x-5 gap-y-3 text-slate-300">
                 {/* 50K+ Engineers */}
                 <div className="flex items-center space-x-2 shrink-0">
                   <div className="p-1.5 rounded-lg bg-slate-800/80 text-cyan-400">
@@ -91,8 +91,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                     <div className="text-[10px] text-slate-400 leading-tight">Engineers</div>
                   </div>
                 </div>
-
-                <div className="w-px h-6 bg-slate-800 shrink-0" />
 
                 {/* 200+ Software Tools */}
                 <div className="flex items-center space-x-2 shrink-0">
@@ -105,8 +103,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                   </div>
                 </div>
 
-                <div className="w-px h-6 bg-slate-800 shrink-0" />
-
                 {/* 1000+ Learning Resources */}
                 <div className="flex items-center space-x-2 shrink-0">
                   <div className="p-1.5 rounded-lg bg-slate-800/80 text-sky-400">
@@ -118,8 +114,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                   </div>
                 </div>
 
-                <div className="w-px h-6 bg-slate-800 shrink-0" />
-
                 {/* 500+ Real Projects */}
                 <div className="flex items-center space-x-2 shrink-0">
                   <div className="p-1.5 rounded-lg bg-slate-800/80 text-emerald-400">
@@ -130,8 +124,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                     <div className="text-[10px] text-slate-400 leading-tight">Real Projects</div>
                   </div>
                 </div>
-
-                <div className="w-px h-6 bg-slate-800 shrink-0" />
 
                 {/* 24/7 Support */}
                 <div className="flex items-center space-x-2 shrink-0">

@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+# Admin server data (contains password hashes + audit logs) - never publish
+data/admin-database.json

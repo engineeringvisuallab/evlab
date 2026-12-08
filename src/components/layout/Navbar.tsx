@@ -42,14 +42,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV_SECTIONS.map((item) => {
             const active = isActivePath(path, item.path)
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
                   active
                     ? 'text-[var(--accent-blue)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -72,8 +72,8 @@ export function Navbar() {
             className="hidden items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--border-subtle)] sm:flex"
           >
             <Search size={15} />
-            <span className="hidden md:inline">Search anything…</span>
-            <kbd className="hidden rounded border border-[var(--border-color)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] md:inline">
+            <span className="hidden whitespace-nowrap 2xl:inline">Search…</span>
+            <kbd className="hidden rounded border border-[var(--border-color)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] 2xl:inline">
               ⌘K
             </kbd>
           </button>
@@ -100,7 +100,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] xl:hidden"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -109,7 +109,7 @@ export function Navbar() {
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <nav className="border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 lg:hidden">
+        <nav className="border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 xl:hidden">
           <div className="flex flex-col gap-1">
             {NAV_SECTIONS.map((item) => {
               const active = isActivePath(path, item.path)
