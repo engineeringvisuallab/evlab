@@ -1,4 +1,5 @@
 import { HeroSection } from '@/components/home/HeroSection'
+import { ScrollShowcase } from '@/components/home/ScrollShowcase'
 import { SixModuleCards } from '@/components/home/SixModuleCards'
 import { BottomDisciplinesNewsletter } from '@/components/home/BottomDisciplinesNewsletter'
 import { FloatingRightDock } from '@/components/layout/FloatingRightDock'
@@ -32,6 +33,7 @@ export function HomePage() {
   return (
     <div className="flex w-full flex-col bg-[#070B14] relative">
       <HeroSection onNavigate={handleNavigate} />
+      <ScrollShowcase onNavigate={handleNavigate} />
       <SixModuleCards onNavigate={handleNavigate} />
       <BottomDisciplinesNewsletter onNavigate={handleNavigate} />
       <FloatingRightDock onNavigate={handleNavigate} />

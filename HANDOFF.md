@@ -1,8 +1,14 @@
 # EVLab website - HANDOFF
 
-Last update: 2026-12-08
+Last update: 2026-12-08 (2nd delivery: scroll showcase)
 
-## Changed in this delivery
+## Delivery 2 - scroll-driven showcase
+- src/components/home/ScrollShowcase.tsx (new): sticky scroll story, 6 scenes (Career Roadmap, EVCity, Learn, Plugin Hub, Resources, Projects). Text slides+fades, image parallax/tilt, accent glow, progress rail, step counter. Uses `motion` (already installed). prefers-reduced-motion -> plain stacked cards.
+- src/pages/HomePage.tsx: ScrollShowcase placed after hero, before SixModuleCards.
+- To add/edit a scene: edit the SCENES array at top of ScrollShowcase.tsx (N updates automatically).
+- Next idea: scenes for Engineers + EV Software, own images per scene.
+
+## Delivery 1 - professionalism fixes
 - src/components/layout/Navbar.tsx: nav no longer wraps to 2 lines (desktop nav from xl, nowrap labels, search label only on 2xl).
 - src/components/home/HeroSection.tsx: stats pill wraps instead of clipping; removed dangling dividers.
 - .gitignore (new): node_modules, dist, .env, data/admin-database.json.
