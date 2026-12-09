@@ -8,6 +8,12 @@ Last update: 2026-12-08 (2nd delivery: scroll showcase)
 - To add/edit a scene: edit the SCENES array at top of ScrollShowcase.tsx (N updates automatically).
 - Next idea: scenes for Engineers + EV Software, own images per scene.
 
+## Delivery 5 - hover previews + UI polish
+- src/components/layout/NavPreview.tsx (new): hover panel for header items. Shows a looping live animation of the page + real names from src/data (courses, plugins, standards, projects, tools, engineers). Work/About have no real page yet, so they show "Coming soon". Edit PREVIEWS there to change text or visual.
+- src/components/layout/Navbar.tsx (rewritten): dark glass header (always dark), sliding hover pill (layoutId), scroll progress line, shimmer CTA. Hover opens preview, click still navigates. Preview is desktop (xl) only; mobile keeps the simple menu.
+- ScrollVisuals.tsx: ambient glow + gentle float on every Stage; new EngineersVisual and SoftwareVisual.
+- ScrollShowcase.tsx: now 8 scenes (added The Engineers, EV Software), 90vh per scene, big faint step number.
+
 ## Delivery 4 - scene-specific 3D animations
 - src/components/home/ScrollVisuals.tsx (new): one animated visual per scene, all driven by scroll (t = 0..1 inside the scene). Roadmap (path draws, steps light up), EVCity (CSS-3D isometric city grows), Learn (beam bends with load slider), Plugin Hub (plugins fly into an AutoCAD window and draw), Resources (standards fan out, search picks ASCE 7), Projects (truss bridge builds, Design/Analyse/Deliver).
 - ScrollShowcase.tsx: SCENES now have `Visual` instead of `image`; texts use real names from src/data/registries (plugins, courses, standards, projects).

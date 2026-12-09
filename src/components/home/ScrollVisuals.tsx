@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { FC, ReactNode } from 'react'
 import { motion, useTransform, type MotionValue } from 'motion/react'
+import { ENGINEERS } from '@/data/engineers'
+import toolsJson from '@/data/evlab-tools.json'
 
 export type VisualProps = { t: MotionValue<number> }
 
@@ -16,7 +18,7 @@ function useSeg(t: MotionValue<number>, a: number, b: number, eased = true) {
 }
 
 /** Fixed 600x450 drawing board that scales to the width of its frame. */
-export function Stage({ children }: { children: ReactNode }) {
+export function Stage({ children, accent = '#6366f1' }: { children: ReactNode; accent?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [s, setS] = useState(1)
   useLayoutEffect(() => {
@@ -41,7 +43,20 @@ export function Stage({ children }: { children: ReactNode }) {
           transform: `scale(${s})`,
         }}
       >
-        {children}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `radial-gradient(55% 50% at 72% 28%, ${accent}38, transparent 70%), radial-gradient(45% 45% at 15% 85%, #6366f122, transparent 70%)`,
+          }}
+        />
+        <motion.div
+          style={{ position: 'absolute', inset: 0 }}
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          {children}
+        </motion.div>
       </div>
     </div>
   )
@@ -81,7 +96,7 @@ function RoadNode({ t, i, x, y, label }: { t: MotionValue<number>; i: number; x:
 export const RoadmapVisual: FC<VisualProps> = ({ t }) => {
   const draw = useSeg(t, 0.08, 0.72, false)
   return (
-    <Stage>
+    <Stage accent="#a855f7">
       <div style={{ position: 'absolute', inset: 0, perspective: 900 }}>
         <div style={{ width: '100%', height: '100%', transform: 'rotateX(36deg) rotateZ(-4deg) scale(.92)', transformOrigin: '50% 60%' }}>
           <svg viewBox="0 0 600 450" width="100%" height="100%">
@@ -165,7 +180,7 @@ export const CityVisual: FC<VisualProps> = ({ t }) => {
   const road = useSeg(t, 0.3, 0.5)
   const power = useSeg(t, 0.5, 0.7)
   return (
-    <Stage>
+    <Stage accent="#3b82f6">
       <div style={{ position: 'absolute', inset: 0, perspective: 1400 }}>
         <div
           style={{
@@ -230,7 +245,7 @@ export const LearnVisual: FC<VisualProps> = ({ t }) => {
   const defl = useTransform(s, (v) => `${(v * 18.4).toFixed(1)} mm`)
   const names = ['ETABS', 'EPANET', 'WaterCAD', 'PLAXIS']
   return (
-    <Stage>
+    <Stage accent="#10b981">
       <svg viewBox="0 0 600 450" width="600" height="450" style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <pattern id="ln-grid" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -326,7 +341,7 @@ function PluginLine({ t, i, d, c }: { t: MotionValue<number>; i: number; d: stri
 export const PluginVisual: FC<VisualProps> = ({ t }) => {
   const count = useTransform(t, (v) => `${Math.min(4, Math.max(0, Math.floor((v - 0.22) / 0.14) + 1))} / 4 plugins connected`)
   return (
-    <Stage>
+    <Stage accent="#f97316">
       <div style={{ position: 'absolute', inset: 0, perspective: 1200 }}>
         <div
           style={{
@@ -421,7 +436,7 @@ function DocCard({ t, i, code, title, c }: { t: MotionValue<number>; i: number; 
 export const ResourcesVisual: FC<VisualProps> = ({ t }) => {
   const typed = useTransform(t, (v) => 'seismic load'.slice(0, Math.floor(clamp01((v - 0.55) / 0.17) * 12)))
   return (
-    <Stage>
+    <Stage accent="#f59e0b">
       <div className="absolute left-1/2 top-6 flex w-[300px] -translate-x-1/2 items-center gap-2 rounded-full border border-amber-400/40 bg-slate-900/80 px-4 py-2 text-xs text-slate-300">
         <span>🔍</span>
         <motion.span className="font-mono">{typed}</motion.span>
@@ -480,7 +495,7 @@ export const ProjectsVisual: FC<VisualProps> = ({ t }) => {
   const pierH = useTransform(piers, (v) => 110 * v)
   const pierY = useTransform(piers, (v) => 360 - 110 * v)
   return (
-    <Stage>
+    <Stage accent="#06b6d4">
       <svg viewBox="0 0 600 450" width="600" height="450" style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <pattern id="pj-grid" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -505,3 +520,154 @@ export const ProjectsVisual: FC<VisualProps> = ({ t }) => {
     </Stage>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* 7. The Engineers: profile cards rise up from the directory          */
+/* ------------------------------------------------------------------ */
+function SkillChip({ t, i, label }: { t: MotionValue<number>; i: number; label: string }) {
+  const o = useSeg(t, 0.35 + i * 0.07, 0.45 + i * 0.07)
+  const y = useTransform(o, [0, 1], [10, 0])
+  return (
+    <motion.span className="rounded-full border border-pink-400/40 bg-pink-500/15 px-2 py-0.5 text-[10px] font-semibold text-pink-100" style={{ opacity: o, y }}>
+      {label}
+    </motion.span>
+  )
+}
+
+function GhostCard({ t, side }: { t: MotionValue<number>; side: -1 | 1 }) {
+  const s = useSeg(t, 0.2, 0.5)
+  const x = useTransform(s, (v) => side * 150 * v)
+  const rotate = useTransform(s, (v) => side * 9 * v)
+  return (
+    <motion.div
+      className="absolute rounded-2xl border border-dashed border-slate-600 bg-slate-900/70 p-4"
+      style={{ left: 170, top: 100, width: 260, height: 270, x, rotate, opacity: useTransform(s, (v) => v * 0.9) }}
+    >
+      <div className="h-14 w-14 rounded-full bg-slate-800" />
+      <div className="mt-4 h-3 w-32 rounded bg-slate-800" />
+      <div className="mt-2 h-2 w-40 rounded bg-slate-800" />
+      <div className="mt-6 text-[11px] font-semibold text-slate-500">Profile coming soon</div>
+    </motion.div>
+  )
+}
+
+export const EngineersVisual: FC<VisualProps> = ({ t }) => {
+  const e = ENGINEERS[0]
+  const rise = useSeg(t, 0.06, 0.3)
+  const y = useTransform(rise, [0, 1], [90, 0])
+  const rotateY = useTransform(rise, [0, 1], [40, -6])
+  return (
+    <Stage accent="#ec4899">
+      <div style={{ position: 'absolute', inset: 0, perspective: 1100 }}>
+        <GhostCard t={t} side={-1} />
+        <GhostCard t={t} side={1} />
+        <motion.div
+          className="absolute rounded-2xl border border-pink-400/50 bg-gradient-to-b from-slate-800 to-slate-950 p-4"
+          style={{
+            left: 170,
+            top: 90,
+            width: 260,
+            height: 290,
+            y,
+            rotateY,
+            opacity: rise,
+            zIndex: 5,
+            boxShadow: '0 30px 70px -25px rgba(236,72,153,.7)',
+          }}
+        >
+          <div className="flex items-center gap-3">
+            {e.avatar ? (
+              <img src={e.avatar} alt={e.name} className="h-16 w-16 rounded-full border-2 border-pink-400/70 object-cover" />
+            ) : (
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/30 text-xl font-bold text-white">{e.name[0]}</div>
+            )}
+            <div className="min-w-0">
+              <div className="text-sm font-bold leading-tight text-white">{e.name}</div>
+              <div className="mt-0.5 text-[10px] text-pink-200/80">{e.employer}</div>
+            </div>
+          </div>
+          <div className="mt-3 text-[11px] leading-snug text-slate-300">{e.title}</div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {e.skills.map((k, i) => (
+              <SkillChip key={k} t={t} i={i} label={k} />
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </Stage>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. EV Software: an app launcher fills with EVLab tools              */
+/* ------------------------------------------------------------------ */
+type Tool = { shortName: string; accent: string; status: string }
+const TOOLS = Object.values(toolsJson as unknown as Record<string, Tool>).slice(0, 8)
+const TOOL_COLORS: Record<string, string> = {
+  cyan: '#22d3ee',
+  emerald: '#34d399',
+  warning: '#f59e0b',
+  blue: '#60a5fa',
+  purple: '#c084fc',
+}
+
+function ToolTile({ t, i, tool }: { t: MotionValue<number>; i: number; tool: Tool }) {
+  const a = 0.08 + i * 0.07
+  const s = useSeg(t, a, a + 0.14)
+  const c = TOOL_COLORS[tool.accent] ?? '#818cf8'
+  const z = useTransform(s, [0, 1], [120, 0])
+  return (
+    <motion.div
+      className="flex flex-col items-center justify-center rounded-2xl border text-center"
+      style={{
+        width: 88,
+        height: 88,
+        opacity: s,
+        scale: s,
+        z,
+        background: `linear-gradient(145deg, ${c}33, #0f172a)`,
+        borderColor: c + '88',
+        boxShadow: `0 12px 30px -12px ${c}`,
+      }}
+    >
+      <div className="text-xl font-black" style={{ color: c }}>
+        {tool.shortName.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()}
+      </div>
+      <div className="mt-1 px-1 text-[9px] font-semibold leading-tight text-slate-200">{tool.shortName}</div>
+    </motion.div>
+  )
+}
+
+export const SoftwareVisual: FC<VisualProps> = ({ t }) => (
+  <Stage accent="#6366f1">
+    <div style={{ position: 'absolute', inset: 0, perspective: 1200 }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 70,
+          top: 70,
+          width: 440,
+          height: 310,
+          transformStyle: 'preserve-3d',
+          transform: 'rotateX(14deg) rotateY(14deg)',
+          borderRadius: 14,
+          background: '#0b1226',
+          border: '1px solid rgba(129,140,248,.5)',
+          boxShadow: '0 40px 80px -30px rgba(99,102,241,.6)',
+        }}
+      >
+        <div className="flex items-center gap-1.5 px-3 py-2 text-[10px] text-slate-400">
+          <span className="h-2 w-2 rounded-full bg-rose-400" />
+          <span className="h-2 w-2 rounded-full bg-amber-400" />
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="ml-2">EVLab Software</span>
+        </div>
+        <div className="grid grid-cols-4 gap-3 px-5 pt-3" style={{ transformStyle: 'preserve-3d' }}>
+          {TOOLS.map((tool, i) => (
+            <ToolTile key={tool.shortName} t={t} i={i} tool={tool} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </Stage>
+)

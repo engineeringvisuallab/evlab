@@ -9,7 +9,7 @@ import {
   useMotionValue,
   type MotionValue,
 } from 'motion/react'
-import { ArrowRight, Compass, Gamepad2, GraduationCap, Puzzle, FileText, Building } from 'lucide-react'
+import { ArrowRight, Compass, Gamepad2, GraduationCap, Puzzle, FileText, Building, Users, LayoutGrid } from 'lucide-react'
 import {
   RoadmapVisual,
   CityVisual,
@@ -17,6 +17,8 @@ import {
   PluginVisual,
   ResourcesVisual,
   ProjectsVisual,
+  EngineersVisual,
+  SoftwareVisual,
   type VisualProps,
 } from './ScrollVisuals'
 
@@ -95,6 +97,26 @@ const SCENES: Scene[] = [
     icon: Building,
     Visual: ProjectsVisual,
     accent: '#06b6d4',
+  },
+  {
+    id: 'engineers',
+    nav: 'The Engineers',
+    title: 'Meet the engineers behind the work',
+    text: 'Profiles of engineers with their skills, experience and projects. More profiles are on the way.',
+    cta: 'Meet the Engineers',
+    icon: Users,
+    Visual: EngineersVisual,
+    accent: '#ec4899',
+  },
+  {
+    id: 'ev-software',
+    nav: 'EV Software',
+    title: 'Engineering tools, built by EVLab',
+    text: 'WTP and STP design, Mini CAD, BIM, GIS, BOQ and more, ready to open and use.',
+    cta: 'Open EV Software',
+    icon: LayoutGrid,
+    Visual: SoftwareVisual,
+    accent: '#6366f1',
   },
 ]
 
@@ -214,7 +236,7 @@ export const ScrollShowcase: FC<ScrollShowcaseProps> = ({ onNavigate }) => {
   const scene = SCENES[active]
 
   return (
-    <section ref={ref} style={{ height: `${N * 100}vh` }} className="relative">
+    <section ref={ref} style={{ height: `${N * 90}vh` }} className="relative">
       <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-hidden">
         {/* soft background glow that follows the active scene colour */}
         <motion.div
@@ -223,6 +245,13 @@ export const ScrollShowcase: FC<ScrollShowcaseProps> = ({ onNavigate }) => {
           transition={{ duration: 0.6 }}
           className="pointer-events-none absolute inset-0"
         />
+
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-6 right-4 select-none font-display text-[26vw] font-black leading-none text-white/[0.035]"
+        >
+          {String(active + 1).padStart(2, '0')}
+        </div>
 
         {/* top: heading + step label */}
         <div className="absolute inset-x-0 top-5 z-10 flex items-center justify-between px-6 md:px-12">
