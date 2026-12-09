@@ -1,10 +1,5 @@
 import React from 'react';
 import {
-  Users,
-  Wrench,
-  MonitorPlay,
-  FolderGit2,
-  Clock,
   ArrowRight,
   Play,
   Hexagon,
@@ -78,65 +73,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            {/* Horizontal Stats Ticker Pill */}
-            <div className="pt-2">
-              <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xl flex flex-wrap items-center justify-start gap-x-5 gap-y-3 text-slate-300">
-                {/* 50K+ Engineers */}
-                <div className="flex items-center space-x-2 shrink-0">
-                  <div className="p-1.5 rounded-lg bg-slate-800/80 text-cyan-400">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white font-mono leading-none">50K+</div>
-                    <div className="text-[10px] text-slate-400 leading-tight">Engineers</div>
-                  </div>
-                </div>
-
-                {/* 200+ Software Tools */}
-                <div className="flex items-center space-x-2 shrink-0">
-                  <div className="p-1.5 rounded-lg bg-slate-800/80 text-purple-400">
-                    <Wrench className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white font-mono leading-none">200+</div>
-                    <div className="text-[10px] text-slate-400 leading-tight">Software Tools</div>
-                  </div>
-                </div>
-
-                {/* 1000+ Learning Resources */}
-                <div className="flex items-center space-x-2 shrink-0">
-                  <div className="p-1.5 rounded-lg bg-slate-800/80 text-sky-400">
-                    <MonitorPlay className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white font-mono leading-none">1000+</div>
-                    <div className="text-[10px] text-slate-400 leading-tight">Learning Resources</div>
-                  </div>
-                </div>
-
-                {/* 500+ Real Projects */}
-                <div className="flex items-center space-x-2 shrink-0">
-                  <div className="p-1.5 rounded-lg bg-slate-800/80 text-emerald-400">
-                    <FolderGit2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white font-mono leading-none">500+</div>
-                    <div className="text-[10px] text-slate-400 leading-tight">Real Projects</div>
-                  </div>
-                </div>
-
-                {/* 24/7 Support */}
-                <div className="flex items-center space-x-2 shrink-0">
-                  <div className="p-1.5 rounded-lg bg-slate-800/80 text-amber-400">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white font-mono leading-none">24/7</div>
-                    <div className="text-[10px] text-slate-400 leading-tight">Support</div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* RIGHT HERO 3D DIGITAL TWIN DIORAMA (7 cols on desktop) */}
