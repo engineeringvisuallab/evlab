@@ -6,17 +6,19 @@ import {
   useTransform,
   useMotionValueEvent,
   useReducedMotion,
+  useMotionValue,
   type MotionValue,
 } from 'motion/react'
 import { ArrowRight, Compass, Gamepad2, GraduationCap, Puzzle, FileText, Building } from 'lucide-react'
 import {
-  modCareerRoadmap,
-  modAcademyCap,
-  modPluginCubes,
-  modResourceBooks,
-  modProjectBridge,
-} from '@/assets/images'
-import evcityLogo from '@/assets/evcity/evcity-logo.png'
+  RoadmapVisual,
+  CityVisual,
+  LearnVisual,
+  PluginVisual,
+  ResourcesVisual,
+  ProjectsVisual,
+  type VisualProps,
+} from './ScrollVisuals'
 
 export interface ScrollShowcaseProps {
   onNavigate: (sectionId: string) => void
@@ -29,8 +31,7 @@ interface Scene {
   text: string
   cta: string
   icon: typeof Compass
-  image: string
-  contain?: boolean
+  Visual: FC<VisualProps>
   accent: string // hex
 }
 
@@ -38,62 +39,61 @@ const SCENES: Scene[] = [
   {
     id: 'roadmap',
     nav: 'Career Roadmap',
-    title: 'Plan your engineering career',
-    text: 'Pick a discipline and see the path: skills, courses, software and roles, step by step.',
+    title: 'Pick a discipline, see the whole path',
+    text: 'From discipline to skills, courses, software and projects, all the way to your career, one step at a time.',
     cta: 'Open Roadmap',
     icon: Compass,
-    image: modCareerRoadmap,
+    Visual: RoadmapVisual,
     accent: '#a855f7',
   },
   {
     id: 'evcity',
     nav: 'EVCity',
-    title: 'A game that is an engineering simulation',
-    text: 'Build and run a city. Water, roads, power and plants work by real engineering rules.',
+    title: 'A city you build with engineering',
+    text: 'Place water, roads, power and plants, and watch the city grow by real engineering rules.',
     cta: 'Explore EVCity',
     icon: Gamepad2,
-    image: evcityLogo,
-    contain: true,
+    Visual: CityVisual,
     accent: '#3b82f6',
   },
   {
     id: 'learn',
     nav: 'Learn & Courses',
-    title: 'Learn with interactive labs',
-    text: 'Mechanics, fluids, strength of materials, maths, physics and chemistry as hands-on virtual labs.',
+    title: 'Courses for the software engineers use',
+    text: 'ETABS, EPANET, WaterCAD, PLAXIS and more. Learn the theory, then see how it behaves.',
     cta: 'Start Learning',
     icon: GraduationCap,
-    image: modAcademyCap,
+    Visual: LearnVisual,
     accent: '#10b981',
   },
   {
     id: 'plugins',
     nav: 'Plugin Hub',
-    title: 'Plugins for the tools you use',
-    text: 'SketchUp, AutoCAD, Civil 3D and Revit tools with live previews and one-click downloads.',
+    title: 'Plugins that do the repetitive work',
+    text: 'AutoCAD Helper, Civil3D Booster, HEC-RAS Controller and more. Install a plugin and it plugs into the software you already use.',
     cta: 'Open Plugin Hub',
     icon: Puzzle,
-    image: modPluginCubes,
+    Visual: PluginVisual,
     accent: '#f97316',
   },
   {
     id: 'resources',
     nav: 'Resources',
-    title: 'Standards, codes and references',
-    text: 'A library of engineering standards and guides, organised by discipline.',
+    title: 'Standards and handbooks in one place',
+    text: 'BNBC, ACI 318, ASCE 7, Eurocode and design handbooks, easy to find when you need them.',
     cta: 'Browse Resources',
     icon: FileText,
-    image: modResourceBooks,
+    Visual: ResourcesVisual,
     accent: '#f59e0b',
   },
   {
     id: 'projects',
     nav: 'Projects',
-    title: 'Real projects and case studies',
-    text: 'See how engineering work is designed, analysed and delivered.',
+    title: 'Real projects, from design to delivery',
+    text: 'Case studies like Padma Bridge and Dhaka Metro Viaduct, showing how the work is done.',
     cta: 'View Projects',
     icon: Building,
-    image: modProjectBridge,
+    Visual: ProjectsVisual,
     accent: '#06b6d4',
   },
 ]
@@ -135,8 +135,9 @@ function ScenePanel({
   })
   const imgY = useTransform(progress, [start, end], [70, -70])
   const imgScale = useTransform(progress, [start, start + span / 2, end], [0.9, 1.04, 0.95])
-  const imgRotate = useTransform(progress, [start, end], [-2, 2])
+  const imgRotate = useTransform(progress, [start, end], [-1, 1])
   const Icon = scene.icon
+  const local = useTransform(progress, (p) => clamp((p - start) / span))
 
   return (
     <motion.div
@@ -164,15 +165,10 @@ function ScenePanel({
 
       <motion.div style={{ y: imgY, scale: imgScale, rotate: imgRotate }} className="order-1 md:order-2">
         <div
-          className="relative overflow-hidden rounded-3xl border bg-slate-950"
+          className="relative overflow-hidden rounded-3xl border bg-slate-950/90"
           style={{ borderColor: scene.accent + '55', boxShadow: `0 30px 90px -30px ${scene.accent}` }}
         >
-          <img
-            src={scene.image}
-            alt={scene.title}
-            loading="lazy"
-            className={`aspect-[4/3] w-full ${scene.contain ? 'object-contain p-10' : 'object-cover'}`}
-          />
+          <scene.Visual t={local} />
         </div>
       </motion.div>
     </motion.div>
@@ -183,6 +179,7 @@ export const ScrollShowcase: FC<ScrollShowcaseProps> = ({ onNavigate }) => {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
+  const full = useMotionValue(1)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const barScale = useTransform(scrollYProgress, [0, 1], [0, 1])
 
@@ -207,7 +204,7 @@ export const ScrollShowcase: FC<ScrollShowcaseProps> = ({ onNavigate }) => {
                 {s.cta} <ArrowRight size={16} />
               </button>
             </div>
-            <img src={s.image} alt={s.title} loading="lazy" className="rounded-2xl" />
+            <div className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/90"><s.Visual t={full} /></div>
           </div>
         ))}
       </section>

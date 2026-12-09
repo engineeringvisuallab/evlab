@@ -8,6 +8,12 @@ Last update: 2026-12-08 (2nd delivery: scroll showcase)
 - To add/edit a scene: edit the SCENES array at top of ScrollShowcase.tsx (N updates automatically).
 - Next idea: scenes for Engineers + EV Software, own images per scene.
 
+## Delivery 4 - scene-specific 3D animations
+- src/components/home/ScrollVisuals.tsx (new): one animated visual per scene, all driven by scroll (t = 0..1 inside the scene). Roadmap (path draws, steps light up), EVCity (CSS-3D isometric city grows), Learn (beam bends with load slider), Plugin Hub (plugins fly into an AutoCAD window and draw), Resources (standards fan out, search picks ASCE 7), Projects (truss bridge builds, Design/Analyse/Deliver).
+- ScrollShowcase.tsx: SCENES now have `Visual` instead of `image`; texts use real names from src/data/registries (plugins, courses, standards, projects).
+- To add a scene: write a visual component taking `{ t }` in ScrollVisuals.tsx (use useSeg(t, a, b) for timing), then add it to SCENES.
+- Visuals are drawn on a fixed 600x450 board (Stage) that scales to the frame.
+
 ## Delivery 3
 - HeroSection.tsx: removed the stats pill (50K+/200+/1000+/500+/24/7) - owner confirmed none are true. Add real numbers back only when verified.
 
