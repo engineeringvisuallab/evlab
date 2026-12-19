@@ -8,13 +8,13 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; to: string }[] }[
       { label: 'Career Roadmap', to: '/career-roadmap' },
       { label: 'EVCity', to: '/evcity' },
       { label: 'Learn & Courses', to: '/learn' },
-      { label: 'EV Software', to: '/ev-software' },
+      { label: 'Software & Plugins', to: '/ev-software' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'Resource Library', to: '/resources' },
+      { label: 'Learn & Resources', to: '/learn' },
       { label: 'Plugin Hub', to: '/plugins' },
       { label: 'Projects & Case Studies', to: '/projects' },
       { label: 'Consultancy', to: '/work' },

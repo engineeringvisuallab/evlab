@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { Boxes, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { Link } from '@/components/shared/Link'
 import { CommandPalette } from '@/components/layout/CommandPalette'
-import { NAV_SECTIONS } from '@/components/layout/navConfig'
+import { NAV_LINKS, NAV_SECTIONS, isNavActive } from '@/components/layout/navConfig'
 import { NavPreviewPanel, hasPreview } from '@/components/layout/NavPreview'
 import { useRouter } from '@/context/RouterContext'
 import { useTheme } from '@/context/ThemeContext'
@@ -42,7 +42,7 @@ export function Navbar() {
     timer.current = window.setTimeout(() => setHovered(null), 140)
   }
 
-  const activeSection = NAV_SECTIONS.find((n) => isActivePath(path, n.path))?.section ?? null
+  const activeSection = NAV_LINKS.find((n) => isNavActive(path, n, isActivePath))?.section ?? null
   const pillOn = hovered ?? activeSection
   const shown = NAV_SECTIONS.find((n) => n.section === hovered && hasPreview(n.section))
 
@@ -66,7 +66,7 @@ export function Navbar() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
-          {NAV_SECTIONS.map((item) => {
+          {NAV_LINKS.map((item) => {
             const active = item.section === activeSection
             return (
               <Link
@@ -101,11 +101,10 @@ export function Navbar() {
             type="button"
             onClick={() => setPaletteOpen(true)}
             aria-label="Search"
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-300 transition-colors hover:border-white/20 hover:bg-white/10"
+            title="Search (Ctrl K)"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-white/20 hover:bg-white/10"
           >
             <Search size={15} />
-            <span className="hidden whitespace-nowrap 2xl:inline">Search…</span>
-            <kbd className="hidden rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400 2xl:inline">⌘K</kbd>
           </button>
 
           <button
@@ -175,8 +174,8 @@ export function Navbar() {
       {mobileOpen && (
         <nav className="border-t border-white/10 bg-[#060a14] px-4 py-3 xl:hidden">
           <div className="flex flex-col gap-1">
-            {NAV_SECTIONS.map((item) => {
-              const active = isActivePath(path, item.path)
+            {NAV_LINKS.map((item) => {
+              const active = isNavActive(path, item, isActivePath)
               return (
                 <Link
                   key={item.path}

@@ -113,10 +113,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab, onRetu
           <button
             onClick={onReturnToUniverse}
             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-cyan-300 bg-cyan-950/30 border border-cyan-500/30 hover:bg-cyan-600/30 hover:text-white transition-all"
-            title="Return to the EV Software Space Universe"
+            title="Back to the EV Software catalogue"
           >
             <Compass className="w-4 h-4 shrink-0 text-cyan-400" />
-            <span className="truncate">Space Universe</span>
+            <span className="truncate">All Software</span>
           </button>
         )}
         {NAV_SECTIONS.map((section) => (

@@ -13,7 +13,6 @@ import { LearnPage } from '@/pages/LearnPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { isActivePath } from '@/utils/router'
 import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
-import type { StudioKey } from '@/types/space'
 
 // Lazy-loaded so each EVLab-built software tool only downloads when a
 // visitor actually opens it, keeping the main site bundle lean.
@@ -72,12 +71,11 @@ const EVSoftwareLandingPage = lazy(() =>
 const EVSoftwareWorkspacePage = lazy(() =>
   import('@/pages/EVSoftwareWorkspacePage').then((m) => ({ default: m.EVSoftwareWorkspacePage }))
 )
-// EV Software Space Universe — the planetary visual entry point shown at
-// /ev-software itself; picking a planet launches the matching sibling app
-// or workspace tab. The original text landing page still lives at
-// /ev-software/about.
-const SpaceMainView = lazy(() =>
-  import('@/components/space/SpaceMainView').then((m) => ({ default: m.SpaceMainView }))
+const EVSoftwareHubPage = lazy(() =>
+  import('@/pages/EVSoftwareHubPage').then((m) => ({ default: m.EVSoftwareHubPage }))
+)
+const EVSoftwareToolsPage = lazy(() =>
+  import('@/pages/EVSoftwareToolsPage').then((m) => ({ default: m.EVSoftwareToolsPage }))
 )
 
 const TOOL_LOADING_LABEL: Record<string, string> = {
@@ -257,7 +255,7 @@ function AppShell() {
             }
           >
             <BimViewerPage
-              onNavigateHome={() => navigate('/ev-software')}
+              onNavigateHome={() => navigate('/ev-software/tools')}
               onOpenTool={(route) => navigate(`/software/${route}`)}
             />
           </Suspense>
@@ -280,21 +278,6 @@ function AppShell() {
     ]
     const initialWorkspaceTab = VALID_WORKSPACE_TABS.find((t) => t === workspaceTabParam)
 
-    // Planets in the Space Universe open the matching sibling app directly
-    // (unmodified, per EV Software Core's "no silent cross-app edits"
-    // model) or land on the relevant EV Software Workspace tab.
-    const handleOpenStudio = (studioKey: StudioKey) => {
-      if (studioKey === 'bim') navigate('/software/bim')
-      else if (studioKey === 'gis') navigate('/software/gis')
-      else if (studioKey === 'cad') navigate('/software/minicad')
-      else if (studioKey === 'wtp') navigate('/software/wtp')
-      else if (studioKey === 'stp') navigate('/software/stp')
-      else if (studioKey === 'waterflow') navigate('/software/waterflow')
-      else if (studioKey === 'planner') navigate('/software/planner')
-      else if (studioKey === 'proving_bench') navigate('/ev-software/workspace/proving_bench')
-      else navigate('/ev-software/workspace')
-    }
-
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar />
@@ -310,14 +293,14 @@ function AppShell() {
               <EVSoftwareWorkspacePage
                 onOpenTool={(route) => navigate(`/software/${route}`)}
                 initialTab={initialWorkspaceTab}
-                onReturnToUniverse={() => navigate('/ev-software')}
+                onReturnToUniverse={() => navigate('/ev-software/tools')}
               />
             ) : isAbout ? (
               <EVSoftwareLandingPage onEnterWorkspace={() => navigate('/ev-software/workspace')} />
+            ) : path === '/ev-software/tools' ? (
+              <EVSoftwareToolsPage />
             ) : (
-              <div className="h-[calc(100vh-4rem)] min-h-[720px] overflow-hidden">
-                <SpaceMainView onOpenStudio={handleOpenStudio} />
-              </div>
+              <EVSoftwareHubPage />
             )}
           </Suspense>
         </main>
@@ -326,7 +309,7 @@ function AppShell() {
     )
   }
 
-  if (isActivePath(path, '/learn')) {
+  if (isActivePath(path, '/learn') || isActivePath(path, '/resources')) {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar />
