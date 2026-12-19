@@ -120,10 +120,11 @@ export function Hero({ onPortfolioClick, onHireClick }: HeroProps) {
               {/* Photo 1: User's Real Photo Holding Drawings */}
               <div className="relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
                 <VerifiedProfilePhoto
-                  storageKey="ayatullah_profile_photo"
+                  storageKey="ayatullah_profile_photo_v2"
                   defaultPath={holdingDrawingsImg}
                   altText="Md. Ayatullah Imani - CAD Expert Holding Drawings"
                   badgeLabel="Drawing Review & Submittals"
+                  className="w-full h-full object-cover object-[50%_30%]"
                 />
               </div>
 

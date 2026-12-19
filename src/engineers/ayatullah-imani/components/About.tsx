@@ -21,7 +21,7 @@ export function About() {
               <div className="rounded-2xl bg-[#091122] border border-cyan-950 p-2 shadow-xl flex flex-col justify-between group">
                 <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
                   <VerifiedProfilePhoto
-                    storageKey="ayatullah_profile_photo"
+                    storageKey="ayatullah_profile_photo_v2"
                     defaultPath={holdingDrawingsImg}
                     altText="Md. Ayatullah Imani Holding Engineering Drawings"
                     badgeLabel="Drawing Review & Submittals"
@@ -41,7 +41,7 @@ export function About() {
               <div className="rounded-2xl bg-[#091122] border border-cyan-950 p-2 shadow-xl flex flex-col justify-between group">
                 <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
                   <VerifiedProfilePhoto
-                    storageKey="ayatullah_site_photo"
+                    storageKey="ayatullah_site_photo_v2"
                     defaultPath={siteInspectionImg}
                     altText="Md. Ayatullah Imani On-Site Coordination"
                     badgeLabel="Site Coordination & Alignment"
