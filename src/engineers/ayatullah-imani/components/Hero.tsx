@@ -142,7 +142,7 @@ export function Hero({ onPortfolioClick, onHireClick }: HeroProps) {
 
                   <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/40 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Active at IWM</span>
+                    <span>Active now</span>
                   </span>
                 </div>
 
