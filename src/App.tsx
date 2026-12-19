@@ -12,21 +12,9 @@ import { EngineersPage } from '@/pages/EngineersPage'
 import { LearnPage } from '@/pages/LearnPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { isActivePath } from '@/utils/router'
+import { openTool } from '@/data/softwareSite'
 import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
 
-// Lazy-loaded so each EVLab-built software tool only downloads when a
-// visitor actually opens it, keeping the main site bundle lean.
-const WtpApp = lazy(() => import('@/software/wtp/WtpApp'))
-const StpApp = lazy(() => import('@/software/stp/StpApp'))
-const MiniCadApp = lazy(() => import('@/software/minicad/MiniCadApp'))
-const WaterFlowApp = lazy(() => import('@/software/waterflow/WaterFlowApp'))
-const GisApp = lazy(() => import('@/software/gis/GisApp'))
-const BoqApp = lazy(() => import('@/software/boq/BoqApp'))
-const BimViewerPage = lazy(() =>
-  import('@/software/bim/BimViewer').then((m) => ({ default: m.BimViewerPage }))
-)
-const SheetApp = lazy(() => import('@/software/sheet/SheetApp'))
-const PlannerApp = lazy(() => import('@/software/planner/PlannerApp'))
 // EVLab Plugin Hub — the full plugin catalogue (SketchUp / AutoCAD / Civil 3D /
 // Revit tools, group packages, live previews, one-click downloads). Lazy-loaded
 // because it ships a large plugin dataset + interactive visualisers.
@@ -36,16 +24,13 @@ const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
 // standalone way as the Plugin Hub above. /engineers itself (the directory
 // grid) is a regular EVLab page with the site's own Navbar/Footer; each
 // profile at /engineers/<slug> is a full-screen standalone portfolio with
-// its own nav/theme, same treatment as the /software/* tools.
+// its own nav/theme.
 const AyatullahPortfolioApp = lazy(
   () => import('@/engineers/ayatullah-imani/AyatullahPortfolioApp')
 )
-const AdminPage = lazy(() =>
-  import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage }))
-)
 
 // Learn > Engineering Foundations — standalone interactive subject labs,
-// loaded the same lazy/standalone way as the /software tools above.
+// loaded lazily like the Plugin Hub above.
 const MechanicsLab = lazy(() => import('@/learn/mechanics/MechanicsLab'))
 const FluidMechanicsLab = lazy(() => import('@/learn/fluid/FluidMechanicsLab'))
 const StrengthLab = lazy(() => import('@/learn/strength/StrengthLab'))
@@ -77,17 +62,6 @@ const EVSoftwareHubPage = lazy(() =>
 const EVSoftwareToolsPage = lazy(() =>
   import('@/pages/EVSoftwareToolsPage').then((m) => ({ default: m.EVSoftwareToolsPage }))
 )
-
-const TOOL_LOADING_LABEL: Record<string, string> = {
-  wtp: 'Loading EVLab WTP Design…',
-  stp: 'Loading EVLab STP Design…',
-  minicad: 'Loading EVLab Mini CAD…',
-  waterflow: 'Loading EVLab WaterFlow…',
-  gis: 'Loading EVLab GIS…',
-  boq: 'Loading EVLab BOQ…',
-  sheet: 'Loading EVLab Sheet…',
-  planner: 'Loading EVLab Project Planner…',
-}
 
 const ROUTE_META: { path: string; title: string; stageNote: string }[] = [
   { path: '/resources', title: 'Resource Library', stageNote: 'CAD blocks, templates, and standards library are built in Stage 07.' },
@@ -144,68 +118,6 @@ function AppShell() {
     )
   }
 
-  // Standalone admin panel — no public Navbar/Footer chrome, has its own
-  // login gate + shell (sidebar/header). Talks to the optional Express API
-  // in server.ts (run via `npm run dev:admin`) for auth, audit and settings.
-  if (isActivePath(path, '/admin')) {
-    return (
-      <Suspense
-        fallback={
-          <div className="w-full h-screen flex items-center justify-center bg-slate-950 text-slate-400 font-mono text-sm">
-            Loading EVLab Admin…
-          </div>
-        }
-      >
-        <AdminPage />
-      </Suspense>
-    )
-  }
-
-  const STANDALONE_TOOL_ROUTES = [
-    'wtp',
-    'stp',
-    'minicad',
-    'waterflow',
-    'gis',
-    'boq',
-    'sheet',
-    'planner',
-  ] as const
-
-  const standaloneToolKey = STANDALONE_TOOL_ROUTES.find(
-    (key) => path === `/software/${key}`
-  )
-
-  if (standaloneToolKey) {
-    return (
-      <Suspense
-        fallback={
-          <div className="w-full h-screen flex items-center justify-center bg-slate-950 text-slate-400 font-mono text-sm">
-            {TOOL_LOADING_LABEL[standaloneToolKey]}
-          </div>
-        }
-      >
-        {standaloneToolKey === 'wtp' ? (
-          <WtpApp />
-        ) : standaloneToolKey === 'stp' ? (
-          <StpApp />
-        ) : standaloneToolKey === 'minicad' ? (
-          <MiniCadApp />
-        ) : standaloneToolKey === 'waterflow' ? (
-          <WaterFlowApp />
-        ) : standaloneToolKey === 'gis' ? (
-          <GisApp />
-        ) : standaloneToolKey === 'boq' ? (
-          <BoqApp />
-        ) : standaloneToolKey === 'sheet' ? (
-          <SheetApp />
-        ) : (
-          <PlannerApp />
-        )}
-      </Suspense>
-    )
-  }
-
   const LAB_ROUTES = [
     'mechanics',
     'fluid-mechanics',
@@ -242,29 +154,6 @@ function AppShell() {
     )
   }
 
-  if (path === '/software/bim') {
-    return (
-      <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        <Navbar />
-        <main className="flex-1">
-          <Suspense
-            fallback={
-              <div className="w-full h-96 flex items-center justify-center text-[var(--text-muted)] font-mono text-sm">
-                Loading EVLab BIM Viewer…
-              </div>
-            }
-          >
-            <BimViewerPage
-              onNavigateHome={() => navigate('/ev-software/tools')}
-              onOpenTool={(route) => navigate(`/software/${route}`)}
-            />
-          </Suspense>
-        </main>
-        <Footer />
-      </div>
-    )
-  }
-
   if (isActivePath(path, '/ev-software')) {
     const isAbout = path === '/ev-software/about'
     const isWorkspace = path === '/ev-software/workspace' || path.startsWith('/ev-software/workspace/')
@@ -291,7 +180,7 @@ function AppShell() {
           >
             {isWorkspace ? (
               <EVSoftwareWorkspacePage
-                onOpenTool={(route) => navigate(`/software/${route}`)}
+                onOpenTool={(route) => openTool(route)}
                 initialTab={initialWorkspaceTab}
                 onReturnToUniverse={() => navigate('/ev-software/tools')}
               />

@@ -1,10 +1,12 @@
-import { ArrowLeft, ArrowRight, Box, Calculator, Calendar, Droplets, Map as MapIcon, PenTool, Table, Waves } from 'lucide-react'
+import type React from 'react'
+import { ArrowLeft, ExternalLink, Box, Calculator, Calendar, Droplets, Map as MapIcon, PenTool, Table, Waves } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { SectionHeader } from '@/components/shared/SectionHeader'
 import { Card } from '@/components/shared/Card'
 import { Link } from '@/components/shared/Link'
 import toolsJson from '@/data/evlab-tools.json'
+import { toolUrl } from '@/data/softwareSite'
 
 interface Tool {
   id: string
@@ -27,6 +29,19 @@ const ACCENTS: Record<string, string> = {
 
 const TOOLS = Object.values(toolsJson) as Tool[]
 
+/** Opens the tool on the software website (new tab). Not clickable until a URL is set. */
+function CardLink({ route, children }: { route: string; children: React.ReactNode }) {
+  const url = toolUrl(route)
+  if (url) {
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer" className="group block">
+        {children}
+      </a>
+    )
+  }
+  return <div className="block cursor-default opacity-80">{children}</div>
+}
+
 /** Plain catalogue of EVLab's software tools: a normal website page. */
 export function EVSoftwareToolsPage() {
   return (
@@ -41,7 +56,7 @@ export function EVSoftwareToolsPage() {
         badge="EV Software"
         badgeVariant="blue"
         title="EVLab engineering software"
-        description="Open any tool directly in your browser. Nothing to install."
+        description="Free, open-source engineering tools that run in your browser."
         align="left"
       />
 
@@ -50,7 +65,7 @@ export function EVSoftwareToolsPage() {
           const Icon = ICONS[t.icon] ?? Box
           const color = ACCENTS[t.accent] ?? '#60a5fa'
           return (
-            <Link key={t.id} to={`/software/${t.route}`} className="group block">
+            <CardLink key={t.id} route={t.route}>
               <Card padding="md" hoverable className="h-full">
                 <div className="flex items-center justify-between">
                   <span
@@ -67,11 +82,17 @@ export function EVSoftwareToolsPage() {
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">{t.tagline}</p>
                 <p className="mt-3 text-xs text-[var(--text-muted)]">{t.field}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color }}>
-                  Open
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  {toolUrl(t.route) ? (
+                    <>
+                      Open
+                      <ExternalLink size={14} />
+                    </>
+                  ) : (
+                    'Coming soon'
+                  )}
                 </span>
               </Card>
-            </Link>
+            </CardLink>
           )
         })}
       </div>
