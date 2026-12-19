@@ -7,18 +7,13 @@ import { Footer } from '@/components/layout/Footer'
 import { HomePage } from '@/pages/HomePage'
 import { RoadmapPage } from '@/pages/RoadmapPage'
 import { EVCityPage } from '@/pages/EVCityPage'
-import { PluginsPage } from '@/pages/PluginsPage'
+import { ExternalSitePage } from '@/pages/ExternalSitePage'
 import { EngineersPage } from '@/pages/EngineersPage'
 import { LearnPage } from '@/pages/LearnPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { isActivePath } from '@/utils/router'
-import { openTool } from '@/data/softwareSite'
-import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
+import { pluginsUrl, softwarePageUrl } from '@/data/softwareSite'
 
-// EVLab Plugin Hub — the full plugin catalogue (SketchUp / AutoCAD / Civil 3D /
-// Revit tools, group packages, live previews, one-click downloads). Lazy-loaded
-// because it ships a large plugin dataset + interactive visualisers.
-const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
 
 // The Engineers — individual engineer profile pages, ported in the same
 // standalone way as the Plugin Hub above. /engineers itself (the directory
@@ -50,12 +45,6 @@ const LAB_LOADING_LABEL: Record<string, string> = {
 // EV Software — additive entry point into the existing tool ecosystem via
 // EV Software Core. Does not replace /software; existing tool routes below
 // are untouched.
-const EVSoftwareLandingPage = lazy(() =>
-  import('@/pages/EVSoftwareLandingPage').then((m) => ({ default: m.EVSoftwareLandingPage }))
-)
-const EVSoftwareWorkspacePage = lazy(() =>
-  import('@/pages/EVSoftwareWorkspacePage').then((m) => ({ default: m.EVSoftwareWorkspacePage }))
-)
 const EVSoftwareHubPage = lazy(() =>
   import('@/pages/EVSoftwareHubPage').then((m) => ({ default: m.EVSoftwareHubPage }))
 )
@@ -155,17 +144,13 @@ function AppShell() {
   }
 
   if (isActivePath(path, '/ev-software')) {
-    const isAbout = path === '/ev-software/about'
-    const isWorkspace = path === '/ev-software/workspace' || path.startsWith('/ev-software/workspace/')
-    const workspaceTabParam = path.startsWith('/ev-software/workspace/')
-      ? path.slice('/ev-software/workspace/'.length).split('/').filter(Boolean)[0]
-      : undefined
-    const VALID_WORKSPACE_TABS: WorkspaceTab[] = [
-      'dashboard', 'projects', 'registry', 'transfers', 'datasets',
-      'validation', 'audit', 'storage', 'drive', 'sdk', 'proving_bench',
-      'tests', 'settings',
-    ]
-    const initialWorkspaceTab = VALID_WORKSPACE_TABS.find((t) => t === workspaceTabParam)
+    // The EV Software Workspace and its intro page now live on the software website.
+    const movedTo = path.startsWith('/ev-software/workspace')
+      ? softwarePageUrl(path.replace('/ev-software/', ''))
+      : path === '/ev-software/about'
+        ? softwarePageUrl('about')
+        : undefined
+    const isMoved = path.startsWith('/ev-software/workspace') || path === '/ev-software/about'
 
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -178,14 +163,8 @@ function AppShell() {
               </div>
             }
           >
-            {isWorkspace ? (
-              <EVSoftwareWorkspacePage
-                onOpenTool={(route) => openTool(route)}
-                initialTab={initialWorkspaceTab}
-                onReturnToUniverse={() => navigate('/ev-software/tools')}
-              />
-            ) : isAbout ? (
-              <EVSoftwareLandingPage onEnterWorkspace={() => navigate('/ev-software/workspace')} />
+            {isMoved ? (
+              <ExternalSitePage name="EV Software Workspace" url={movedTo ?? null} />
             ) : path === '/ev-software/tools' ? (
               <EVSoftwareToolsPage />
             ) : (
@@ -243,24 +222,13 @@ function AppShell() {
     )
   }
 
+  // The Plugin Hub now lives on its own website; the old /plugins address forwards there.
   if (isActivePath(path, '/plugins')) {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar />
         <main className="flex-1">
-          {path === '/plugins/packs' ? (
-            <PluginsPage />
-          ) : (
-            <Suspense
-              fallback={
-                <div className="w-full h-96 flex items-center justify-center text-[var(--text-muted)] font-mono text-sm">
-                  Loading EVLab Plugin Hub…
-                </div>
-              }
-            >
-              <PluginHubApp />
-            </Suspense>
-          )}
+          <ExternalSitePage name="Plugins" url={pluginsUrl()} />
         </main>
         <Footer />
       </div>

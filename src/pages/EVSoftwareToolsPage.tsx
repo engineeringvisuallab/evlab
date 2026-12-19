@@ -6,7 +6,7 @@ import { SectionHeader } from '@/components/shared/SectionHeader'
 import { Card } from '@/components/shared/Card'
 import { Link } from '@/components/shared/Link'
 import toolsJson from '@/data/evlab-tools.json'
-import { toolUrl } from '@/data/softwareSite'
+import { toolUrl, softwarePageUrl } from '@/data/softwareSite'
 
 interface Tool {
   id: string
@@ -97,14 +97,16 @@ export function EVSoftwareToolsPage() {
         })}
       </div>
 
-      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link to="/ev-software/workspace" className="font-semibold text-[var(--accent-blue)] hover:underline">
-          Open the EV Software workspace
-        </Link>
-        <Link to="/ev-software/about" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline">
-          How the tools connect
-        </Link>
-      </div>
+      {softwarePageUrl('workspace') && (
+        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href={softwarePageUrl('workspace')!} className="font-semibold text-[var(--accent-blue)] hover:underline">
+            Open the EV Software workspace
+          </a>
+          <a href={softwarePageUrl('about')!} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline">
+            How the tools connect
+          </a>
+        </div>
+      )}
     </Container>
   )
 }

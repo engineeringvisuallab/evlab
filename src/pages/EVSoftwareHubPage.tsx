@@ -1,3 +1,4 @@
+import type React from 'react'
 import { ArrowRight, LayoutGrid, Puzzle } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { SectionHeader } from '@/components/shared/SectionHeader'
@@ -5,12 +6,14 @@ import { Card } from '@/components/shared/Card'
 import { Link } from '@/components/shared/Link'
 import tools from '@/data/evlab-tools.json'
 import plugins from '@/data/registries/plugins.json'
+import { pluginsUrl } from '@/data/softwareSite'
 
 const count = (v: unknown) => (Array.isArray(v) ? v.length : Object.keys(v as object).length)
 
 const CHOICES = [
   {
     to: '/ev-software/tools',
+    external: false,
     icon: LayoutGrid,
     accent: '#6366f1',
     title: 'EV Software',
@@ -19,7 +22,8 @@ const CHOICES = [
     cta: 'Browse software',
   },
   {
-    to: '/plugins',
+    to: pluginsUrl() ?? '',
+    external: true,
     icon: Puzzle,
     accent: '#f97316',
     title: 'Plugins',
@@ -28,6 +32,22 @@ const CHOICES = [
     cta: 'Browse plugins',
   },
 ]
+
+function ChoiceLink({ to, external, children }: { to: string; external: boolean; children: React.ReactNode }) {
+  if (!to) return <div className="block cursor-default opacity-80">{children}</div>
+  if (external) {
+    return (
+      <a href={to} className="group block">
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link to={to} className="group block">
+      {children}
+    </Link>
+  )
+}
 
 /** Entry page: one nav item, two clearly separate destinations. */
 export function EVSoftwareHubPage() {
@@ -41,8 +61,8 @@ export function EVSoftwareHubPage() {
         align="left"
       />
       <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {CHOICES.map(({ to, icon: Icon, accent, title, text, meta, cta }) => (
-          <Link key={to} to={to} className="group block">
+        {CHOICES.map(({ to, external, icon: Icon, accent, title, text, meta, cta }) => (
+          <ChoiceLink key={title} to={to} external={external}>
             <Card padding="lg" hoverable className="h-full">
               <span
                 className="flex h-12 w-12 items-center justify-center rounded-xl"
@@ -54,11 +74,11 @@ export function EVSoftwareHubPage() {
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{text}</p>
               <p className="mt-4 font-mono text-xs text-[var(--text-muted)]">{meta}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: accent }}>
-                {cta}
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                {to ? cta : 'Coming soon'}
+                {to && <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />}
               </span>
             </Card>
-          </Link>
+          </ChoiceLink>
         ))}
       </div>
     </Container>

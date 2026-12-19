@@ -8,10 +8,12 @@
  * While SOFTWARE_SITE_URL is empty, the cards show "Coming soon" and do not
  * link anywhere.
  *
+ * The Plugin Hub is on the same website, at `${SOFTWARE_SITE_URL}/plugins`.
+ *
  * If one tool has a different address on that site, add it to TOOL_URLS.
  * See SOFTWARE_SITE_HANDOFF.md in the project root for the full steps.
  */
-export const SOFTWARE_SITE_URL: string = '' // e.g. 'https://software.yourdomain.com'
+export const SOFTWARE_SITE_URL: string = 'https://engineeringvisuallab.github.io/engineering-visual-softwares'
 
 /** Optional full-URL override per tool route, e.g. { wtp: 'https://wtp.yourdomain.com' } */
 export const TOOL_URLS: Record<string, string> = {}
@@ -29,3 +31,12 @@ export function openTool(route: string) {
   const url = toolUrl(route)
   if (url) window.open(url, '_blank', 'noopener,noreferrer')
 }
+
+/** Any page of the software website (e.g. 'plugins', 'workspace/audit'), or null until SOFTWARE_SITE_URL is set. */
+export function softwarePageUrl(path: string): string | null {
+  const base = SOFTWARE_SITE_URL.replace(/\/+$/, '')
+  return base ? `${base}/${path.replace(/^\/+/, '')}` : null
+}
+
+/** The Plugin Hub (on the same website). */
+export const pluginsUrl = () => softwarePageUrl('plugins')
