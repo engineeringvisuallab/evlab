@@ -118,18 +118,18 @@ export function Hero({ onPortfolioClick, onHireClick }: HeroProps) {
             <div className="relative rounded-3xl bg-[#081122] border border-cyan-950 p-4 sm:p-5 shadow-2xl overflow-hidden group">
               
               {/* Photo 1: User's Real Photo Holding Drawings */}
-              <div className="relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+              <div className="relative h-[420px] sm:h-[440px] w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
                 <VerifiedProfilePhoto
                   storageKey="ayatullah_profile_photo_v2"
                   defaultPath={holdingDrawingsImg}
                   altText="Md. Ayatullah Imani - CAD Expert Holding Drawings"
                   badgeLabel="Drawing Review & Submittals"
-                  className="w-full h-full object-cover object-[50%_30%]"
+                  className="w-full h-full object-cover object-[50%_15%]"
                 />
               </div>
 
               {/* Title Block Credentials Badge */}
-              <div className="relative -mt-10 mx-2 p-4 rounded-2xl bg-[#09142b]/95 backdrop-blur-xl border border-cyan-500/40 shadow-2xl space-y-2">
+              <div className="relative mt-3 p-4 rounded-2xl bg-[#09142b]/95 backdrop-blur-xl border border-cyan-500/40 shadow-2xl space-y-2">
                 <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                   <div>
                     <div className="text-sm sm:text-base font-bold text-white truncate font-display">

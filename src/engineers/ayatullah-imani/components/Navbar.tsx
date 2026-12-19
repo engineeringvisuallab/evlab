@@ -20,12 +20,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#' },
-    { label: 'What I Do', href: '#what-i-do' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Buildings', href: '#building-projects' },
-    { label: 'Water & Civil', href: '#water-civil-projects' },
-    { label: '3D Visualization', href: '#visualization' },
     { label: 'Tools', href: '#tools' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' }
@@ -70,7 +65,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="text-base sm:text-lg font-bold tracking-tight text-white hover:text-cyan-400 transition-colors font-display"
+            className="text-base sm:text-lg font-bold tracking-tight text-white hover:text-cyan-400 transition-colors font-display whitespace-nowrap"
           >
             {PORTFOLIO_CONFIG.fullName}
           </a>
@@ -86,7 +81,7 @@ export function Navbar({ onHireClick }: NavbarProps) {
                   e.preventDefault();
                   handleLinkClick(link.href);
                 }}
-                className="transition-colors hover:text-white py-1"
+                className="transition-colors hover:text-white py-1 whitespace-nowrap"
               >
                 <span>{link.label}</span>
               </a>
