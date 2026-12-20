@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ArrowLeft, ExternalLink, Box, Calculator, Calendar, Droplets, Map as MapIcon, PenTool, Table, Waves } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Box, Calculator, Calendar, Droplets, FileText, Layers, Map as MapIcon, PenTool, Route, Table, Waves } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { SectionHeader } from '@/components/shared/SectionHeader'
@@ -22,6 +22,7 @@ interface Tool {
 
 const ICONS: Record<string, LucideIcon> = {
   Droplets, Waves, PenTool, Box, Map: MapIcon, Calculator, Table2: Table, GanttChartSquare: Calendar,
+  Route, FileText, Layers,
 }
 const ACCENTS: Record<string, string> = {
   cyan: '#22d3ee', emerald: '#34d399', warning: '#f59e0b', blue: '#60a5fa', purple: '#a78bfa',
