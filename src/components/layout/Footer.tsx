@@ -1,4 +1,5 @@
-import { Boxes, Globe, Link2, Mail, Rss } from 'lucide-react'
+import { Boxes, Building2, MessageCircle, Play } from 'lucide-react'
+import { EVCITY_YOUTUBE_URL, YOUTUBE_URL, whatsappLink } from '@/data/contact'
 import { Link } from '@/components/shared/Link'
 
 const FOOTER_COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
@@ -53,11 +54,18 @@ export function Footer() {
               learning, resources, and real-world engineering exploration.
             </p>
             <div className="mt-5 flex items-center gap-2">
-              {[Globe, Rss, Link2, Mail].map((Icon, i) => (
+              {[
+                { label: 'YouTube: Engineering Visual Lab', href: YOUTUBE_URL, Icon: Play },
+                { label: 'YouTube: EVCity', href: EVCITY_YOUTUBE_URL, Icon: Building2 },
+                { label: 'WhatsApp', href: whatsappLink('Hello EVLab'), Icon: MessageCircle },
+              ].map(({ label, href, Icon }) => (
                 <a
-                  key={i}
-                  href="#"
-                  aria-label="Social link"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={label}
+                  aria-label={label}
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
                 >
                   <Icon size={15} />

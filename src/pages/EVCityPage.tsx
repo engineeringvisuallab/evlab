@@ -1,3 +1,4 @@
+import { EVCITY_YOUTUBE_URL } from '@/data/contact'
 import evcityLogo from '@/assets/evcity/evcity-logo.png'
 import { EVCITY_URL } from '@/data/evcity'
 
@@ -58,6 +59,14 @@ export function EVCityPage() {
           it is built on real engineering rules. Learn Civil, Mechanical and Electrical engineering by
           playing, not by reading.
         </p>
+        <a
+          href={EVCITY_YOUTUBE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6 inline-flex rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-500"
+        >
+          Watch EVCity on YouTube
+        </a>
       </section>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">

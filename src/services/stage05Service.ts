@@ -649,28 +649,11 @@ export function getStage05MasteryRecord(
     });
   }
 
-  // 7. Resolve Courses from Registry
-  const courseItems: CoursePath[] = (rel.courses || []).map((id) => {
+  // 7. Resolve Courses from Registry (only registered courses are shown)
+  const courseItems: CoursePath[] = (rel.courses || []).flatMap((id) => {
     const reg = getCourseItem(id);
-    return {
-      id,
-      title: reg?.name || id.replace(/-/g, ' ').toUpperCase(),
-      provider: reg?.provider || 'EVLab Engineering Academy',
-      level: 'Intermediate to Advanced',
-      duration: '6 - 10 Weeks (Self-Paced with Practical Labs)',
-      url: reg?.url || '',
-    };
+    return reg ? [{ id, title: reg.name || id, provider: reg.provider || 'EVLab', level: '', duration: '', url: reg.url || '' }] : [];
   });
-
-  if (courseItems.length === 0) {
-    courseItems.push({
-      id: `${node.id}-mastery-course`,
-      title: `Mastering ${nodeTitle}: From Theory to Industrial Practice`,
-      provider: 'EVLab Deep Career Mastery Track',
-      level: 'Comprehensive (Beginner to Professional)',
-      duration: '8 Weeks (40 Hours of Practical Labs)',
-    });
-  }
 
   // 8. Resolve Resources from Registry
   const resourceItems: ResourceRef[] = (rel.resources || []).map((id) => {
