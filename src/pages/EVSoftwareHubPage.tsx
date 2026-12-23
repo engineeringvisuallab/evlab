@@ -6,14 +6,14 @@ import { Card } from '@/components/shared/Card'
 import { Link } from '@/components/shared/Link'
 import tools from '@/data/evlab-tools.json'
 import plugins from '@/data/registries/plugins.json'
-import { pluginsUrl } from '@/data/softwareSite'
+import { pluginsUrl, softwarePageUrl } from '@/data/softwareSite'
 
 const count = (v: unknown) => (Array.isArray(v) ? v.length : Object.keys(v as object).length)
 
 const CHOICES = [
   {
-    to: '/ev-software/tools',
-    external: false,
+    to: softwarePageUrl('') ?? '',
+    external: true,
     icon: LayoutGrid,
     accent: '#6366f1',
     title: 'EV Software',

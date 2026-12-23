@@ -143,6 +143,12 @@ function AppShell() {
     )
   }
 
+  // The tool list lives on the software website (old links to it forward there).
+  if (path === '/ev-software/tools') {
+    window.location.replace(softwarePageUrl('') ?? '/')
+    return null
+  }
+
   if (isActivePath(path, '/ev-software')) {
     // The EV Software Workspace and its intro page now live on the software website.
     const movedTo = path.startsWith('/ev-software/workspace')
