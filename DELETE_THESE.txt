@@ -1,4 +1,0 @@
-Delete these (old planet / solar-system UI, no longer used):
-src/components/space/   (whole folder)
-src/data/spaceData.ts
-src/types/space.ts

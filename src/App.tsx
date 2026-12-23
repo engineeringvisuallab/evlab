@@ -177,7 +177,13 @@ function AppShell() {
     )
   }
 
-  if (isActivePath(path, '/learn') || isActivePath(path, '/resources')) {
+  // Resources now live on the software website.
+  if (isActivePath(path, '/resources')) {
+    window.location.replace(softwarePageUrl('resources') ?? '/')
+    return null
+  }
+
+  if (isActivePath(path, '/learn')) {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar />
