@@ -149,15 +149,13 @@ function AppShell() {
     return null
   }
 
-  if (isActivePath(path, '/ev-software')) {
-    // The EV Software Workspace and its intro page now live on the software website.
-    const movedTo = path.startsWith('/ev-software/workspace')
-      ? softwarePageUrl(path.replace('/ev-software/', ''))
-      : path === '/ev-software/about'
-        ? softwarePageUrl('about')
-        : undefined
-    const isMoved = path.startsWith('/ev-software/workspace') || path === '/ev-software/about'
+  // The workspace was removed: old links go to the software website's home.
+  if (path.startsWith('/ev-software/workspace') || path === '/ev-software/about') {
+    window.location.replace(softwarePageUrl('') ?? '/')
+    return null
+  }
 
+  if (isActivePath(path, '/ev-software')) {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar />
@@ -169,13 +167,7 @@ function AppShell() {
               </div>
             }
           >
-            {isMoved ? (
-              <ExternalSitePage name="EV Software Workspace" url={movedTo ?? null} />
-            ) : path === '/ev-software/tools' ? (
-              <EVSoftwareToolsPage />
-            ) : (
-              <EVSoftwareHubPage />
-            )}
+            {path === '/ev-software/tools' ? <EVSoftwareToolsPage /> : <EVSoftwareHubPage />}
           </Suspense>
         </main>
         <Footer />
