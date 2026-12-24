@@ -17,7 +17,7 @@ const CHOICES = [
     icon: LayoutGrid,
     accent: '#6366f1',
     title: 'EV Software',
-    text: 'Free engineering tools that run in your browser: WTP and STP design, WaterFlow, CAD, GIS, Infra, BIM, BOQ, Project Planner, the Potato office suite and the 3D Hub.',
+    text: 'Free engineering tools that run in your browser: WTP and STP design, WaterFlow, CAD, GIS, Infra, BIM, BOQ, Project Planner, the Potato office suite and the Library.',
     meta: `${count(tools)} tools`,
     cta: 'Browse software',
   },
